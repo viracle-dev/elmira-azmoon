@@ -91,14 +91,25 @@
 </header>
 <main id="main">
 
-<section class="grad spotlight page-hero" data-hero>
-  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
-  <span class="outline-text font-display absolute -bottom-6 md:-bottom-12 left-2 md:left-8 text-[26vw] md:text-[15rem] leading-none pointer-events-none select-none" aria-hidden="true" data-parallax="-.12">گالری</span>
-  <div class="wrap relative">
-    <nav class="crumbs" aria-label="مسیر صفحه" data-reveal="up"><a href="index.html" class="link-u">خانه</a><span aria-hidden="true">/</span><span aria-current="page" class="text-white">گالری نمونه‌کار</span></nav>
-    <h1 class="font-display text-5xl md:text-7xl leading-[1.05] mt-4" data-split>گالری نمونه‌کارها</h1>
-    <p class="mt-5 max-w-xl text-white/75" data-reveal="up" style="--d:3">کار واقعی سالن را ببینید؛ روی هر تصویر بزنید تا بزرگ شود.</p>
-    
+<section class="ph2" data-hero>
+  <div class="bh-pattern" aria-hidden="true"></div>
+  <div class="wrap ph2-grid has-visual">
+    <div class="ph2-main">
+      <span class="logo-mark ph2-watermark" aria-hidden="true"></span>
+      <nav class="crumbs ph-crumbs" aria-label="مسیر صفحه" data-reveal="up"><a href="index.html" class="link-u">خانه</a><i class="ph-light ph-caret-left" aria-hidden="true"></i><span aria-current="page">گالری نمونه‌کار</span></nav>
+      <h1 class="ph2-title" data-split>گالری نمونه‌کارها</h1>
+      <p class="ph2-sub" data-reveal="up" style="--d:3">کار واقعی سالن را ببینید؛ روی هر تصویر بزنید تا بزرگ شود.</p>
+      
+      <div class="bh-actions ph2-actions" data-reveal="up" style="--d:4">
+        <a href="#" data-booking class="bh-book" data-magnetic><span class="bh-book-text"><b>رزرو نوبت آنلاین</b><small>خدمت، کارشناس و ساعت را انتخاب کنید</small></span><span class="bh-book-ic" aria-hidden="true"><i class="ph-light ph-arrow-up-left"></i></span></a>
+        <a href="contact.html" class="bh-ask"><span class="bh-ask-ic" aria-hidden="true"><i class="ph-light ph-chat-circle-text"></i></span><span><b>مشاوره و تماس</b><small>پیش از نوبت یا ثبت‌نام بپرسید</small></span></a>
+      </div>
+    </div>
+    <div class="ph2-photo" data-reveal="up" style="--d:2" aria-hidden="true">
+      <img src="assets/img/curly_pink-760x900.webp" alt="" width="760" height="900" fetchpriority="high">
+      <span class="ph2-orb"><svg class="hero-orb-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48"/></svg><img src="assets/img/redhair-200x200.webp" alt="" width="200" height="200" loading="lazy"></span>
+      <span class="ph2-chip"><span class="ph2-chip-ic"><i class="ph-light ph-images"></i></span><span><b>نمونه‌کار واقعی</b><small>از کار روزانهٔ سالن</small></span></span>
+    </div>
   </div>
 </section>
 
@@ -136,7 +147,7 @@
 <!-- ================= قبل و بعد ================= -->
 <section class="py-20 bg-tint">
   <div class="wrap">
-    <div class="sec-head mb-4" data-reveal="up"><p class="kicker">مقایسهٔ تصویری</p><span class="sep" aria-hidden="true"></span><h2 class="font-display text-4xl">قبل و بعد</h2></div>
+    <div class="sec-head mb-4" data-reveal="up"><h2 class="font-display text-4xl">قبل و بعد</h2></div>
     <p class="text-center text-sm text-ink-2 mb-10">دستگیره را بکشید. (تصاویر نمونه؛ «قبل» با فیلتر شبیه‌سازی شده.)</p>
     <div class="grid md:grid-cols-3 gap-6">
       <figure data-reveal="up"><div class="ba"><img src="assets/img/balayage-700x875.webp" alt="بعد" loading="lazy" width="700" height="875"><img class="ba-before" src="assets/img/balayage-700x875.webp" alt="قبل" loading="lazy" width="700" height="875"><span class="ba-handle"></span><span class="ba-label tag tag-white right-3">قبل</span><span class="ba-label tag tag-blush left-3">بعد</span><input type="range" min="0" max="100" value="50" aria-label="مقایسهٔ قبل و بعد رنگ مو"></div><figcaption class="mt-3"><strong class="font-display text-2xl font-medium">رنگ و احیای مو</strong><p class="text-xs text-ink-2">کارشناس: سارا محمدی</p></figcaption></figure>
@@ -149,7 +160,7 @@
 <!-- ================= ویدیوها ================= -->
 <section class="py-20">
   <div class="wrap">
-    <div class="sec-head mb-12" data-reveal="up"><p class="kicker">پشت صحنه</p><span class="sep" aria-hidden="true"></span><h2 class="font-display text-4xl">ویدیوهای سالن</h2></div>
+    <div class="sec-head mb-12" data-reveal="up"><h2 class="font-display text-4xl">ویدیوهای سالن</h2></div>
     <div class="grid md:grid-cols-3 gap-6">
       <button type="button" class="group relative aspect-[9/12] rounded-2xl overflow-hidden shade zoom text-white text-start" data-reveal="up" data-cursor="پخش" onclick="eaToast('ویدیوی واقعی سالن این‌جا قرار می‌گیرد','ph-play')"><img src="assets/img/interior_round-600x800.webp" alt="" class="size-full object-cover" loading="lazy" width="600" height="800"><span class="absolute z-10 inset-0 grid place-items-center"><span class="grid place-items-center size-16 rounded-full bg-white/20 backdrop-blur text-3xl transition duration-500 group-hover:scale-110 group-hover:bg-blush group-hover:text-deep"><i class="ph-fill ph-play" aria-hidden="true"></i></span></span><span class="absolute z-10 bottom-5 right-5 font-display text-2xl">تور فضای سالن</span></button>
       <button type="button" class="group relative aspect-[9/12] rounded-2xl overflow-hidden shade zoom text-white text-start" data-reveal="up" style="--d:1" data-cursor="پخش" onclick="eaToast('ویدیوی واقعی سالن این‌جا قرار می‌گیرد','ph-play')"><img src="assets/img/blowdry-600x800.webp" alt="" class="size-full object-cover" loading="lazy" width="600" height="800"><span class="absolute z-10 inset-0 grid place-items-center"><span class="grid place-items-center size-16 rounded-full bg-white/20 backdrop-blur text-3xl transition duration-500 group-hover:scale-110 group-hover:bg-blush group-hover:text-deep"><i class="ph-fill ph-play" aria-hidden="true"></i></span></span><span class="absolute z-10 bottom-5 right-5 font-display text-2xl">براشینگ در ۶۰ ثانیه</span></button>
@@ -171,65 +182,107 @@
 </section>
 
 </main>
-<!-- نوار متحرک خدمات -->
-<div class="border-y border-line py-7 md:py-9 overflow-hidden" aria-hidden="true">
-  <div class="marquee" data-marquee>
-    <div class="marquee-track font-display text-4xl md:text-6xl leading-none">
-      <span class="marquee-item">میکاپ عروس <i class="ph-fill ph-sparkle"></i></span>
-      <span class="marquee-item outline-text-dark">رنگ و مش مو <i class="ph-fill ph-sparkle"></i></span>
-      <span class="marquee-item">پاکسازی پوست <i class="ph-fill ph-sparkle"></i></span>
-      <span class="marquee-item outline-text-dark">کاشت ناخن <i class="ph-fill ph-sparkle"></i></span>
-      <span class="marquee-item">کراتینه <i class="ph-fill ph-sparkle"></i></span>
-      <span class="marquee-item outline-text-dark">لیفت مژه <i class="ph-fill ph-sparkle"></i></span>
+<footer class="grad site-footer">
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="pattern-makeup" aria-hidden="true"></div>
+
+  <!-- کارت دعوت به رزرو -->
+  <div class="wrap pt-12">
+    <div class="ft-cta">
+      <div class="ft-cta-text">
+        <p class="hero-kicker">نوبت بعدی شما</p>
+        <h2 class="font-display text-4xl md:text-[2.8rem] leading-tight mt-3">زیبایی خودتان را<br>از نو کشف کنید.</h2>
+        <p class="text-white/70 text-sm leading-7 mt-3 max-w-[40ch]">خدمت، کارشناس و ساعت دلخواهتان را انتخاب کنید؛ نوبت در سامانهٔ نوبت‌دهی سالن ثبت می‌شود.</p>
+        <div class="flex flex-wrap items-center gap-x-7 gap-y-4 mt-7">
+          <a href="#" data-booking class="btn btn-blush" data-magnetic>رزرو نوبت <i class="ph-light ph-arrow-up-left" aria-hidden="true"></i></a>
+          <a href="contact.html" class="hero-link"><span class="hero-link-icon"><i class="ph-light ph-phone" aria-hidden="true"></i></span><span class="hero-link-text">مشاوره و تماس</span></a>
+        </div>
+      </div>
+      <a href="contact.html" class="ft-map" aria-label="نشانی سالن و مسیریابی">
+        <span class="map-canvas ft-map-canvas" aria-hidden="true"></span>
+        <span class="map-pin ft-map-pin" aria-hidden="true"><i class="ph-light ph-map-pin"></i></span>
+        <span class="ft-map-card">
+          <b>سالن زیبایی المیرا آزمون</b>
+          <small>[نشانی سالن]</small>
+          <span class="ft-map-go"><i class="ph-light ph-navigation-arrow" aria-hidden="true"></i>مسیریابی و راه‌های ارتباطی</span>
+        </span>
+      </a>
     </div>
   </div>
-</div>
 
-<footer class="grad">
-  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
-  <div class="wrap">
-    <p class="text-center py-8 font-display text-2xl md:text-3xl border-b border-white/15">
-      زیبایی خودتان را از نو کشف کنید.
-      <a href="#" data-booking class="link-u inline-flex items-center gap-1 text-blush">همین حالا نوبت بگیرید <i class="ph-light ph-arrow-up-left" aria-hidden="true"></i></a>
-    </p>
-  </div>
-  <div class="wrap grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr_1.2fr] text-sm text-white/75">
-    <div class="flex flex-col gap-4">
-      <a href="index.html" class="w-fit text-blush" aria-label="المیرا آزمون، صفحه اصلی"><span class="logo-full !w-[190px]" aria-hidden="true"></span></a>
-      <p class="max-w-[34ch]">سالن زیبایی، فروشگاه محصولات مراقبتی و آموزشگاه آرایشگری؛ زیر یک سقف.</p>
-      <div class="flex gap-2">
-        <a href="#" class="round-btn !border-white/30 text-white hover:!bg-white hover:!text-deep" aria-label="اینستاگرام"><i class="ph-light ph-instagram-logo" aria-hidden="true"></i></a>
-        <a href="#" class="round-btn !border-white/30 text-white hover:!bg-white hover:!text-deep" aria-label="تلگرام"><i class="ph-light ph-telegram-logo" aria-hidden="true"></i></a>
-        <a href="#" class="round-btn !border-white/30 text-white hover:!bg-white hover:!text-deep" aria-label="واتس‌اپ"><i class="ph-light ph-whatsapp-logo" aria-hidden="true"></i></a>
+  <!-- ستون‌ها -->
+  <div class="wrap ft-grid">
+    <div class="ft-brand">
+      <a href="index.html" class="w-fit text-blush" aria-label="المیرا آزمون، صفحه اصلی"><span class="logo-full !w-[112px]" aria-hidden="true"></span></a>
+      <p class="text-sm text-white/70 leading-7 max-w-[34ch]">سالن زیبایی، فروشگاه محصولات مراقبتی و آموزشگاه آرایشگری؛ زیر یک سقف.</p>
+    </div>
+
+    <nav class="ft-col" aria-label="سالن">
+      <h2>سالن</h2>
+      <a href="booking.html">خدمات سالن</a>
+      <a href="#" data-booking>رزرو نوبت</a>
+      <a href="gallery.html">گالری نمونه‌کار</a>
+      <a href="about.html">درباره ما</a>
+      <a href="about.html">تیم سالن</a>
+    </nav>
+    <nav class="ft-col" aria-label="فروشگاه و آموزشگاه">
+      <h2>فروشگاه و آموزشگاه</h2>
+      <a href="shop.html">فروشگاه</a>
+      <a href="cart.html">سبد خرید</a>
+      <a href="academy.html">دوره‌های آموزشی</a>
+      <a href="enroll.html">ثبت‌نام در دوره</a>
+      <a href="blog.html">مجله زیبایی</a>
+    </nav>
+
+    <div class="ft-col ft-contact">
+      <h2>تماس</h2>
+      <p><span class="ft-ic"><i class="ph-light ph-map-pin" aria-hidden="true"></i></span><span>[نشانی سالن]</span></p>
+      <p><span class="ft-ic"><i class="ph-light ph-phone" aria-hidden="true"></i></span><span dir="ltr">[شماره تماس]</span></p>
+      <p><span class="ft-ic"><i class="ph-light ph-clock" aria-hidden="true"></i></span><span>شنبه تا چهارشنبه<br><small class="text-white/55">۹ صبح تا ۸ شب</small></span></p>
+    </div>
+
+    <div class="ft-col ft-insta">
+      <h2>از اینستاگرام ما</h2>
+      <div class="ft-insta-grid">
+        <a href="gallery.html" aria-label="گالری"><img src="assets/img/face_makeup-200x200.webp" alt="" width="200" height="200" loading="lazy"></a>
+        <a href="gallery.html" aria-label="گالری"><img src="assets/img/nailart-200x200.webp" alt="" width="200" height="200" loading="lazy"></a>
+        <a href="gallery.html" aria-label="گالری"><img src="assets/img/balayage-200x200.webp" alt="" width="200" height="200" loading="lazy"></a>
+        <a href="gallery.html" aria-label="گالری"><img src="assets/img/interior_round-200x200.webp" alt="" width="200" height="200" loading="lazy"></a>
+        <a href="gallery.html" aria-label="گالری"><img src="assets/img/cream_swipe-200x200.webp" alt="" width="200" height="200" loading="lazy"></a>
+        <a href="gallery.html" aria-label="گالری"><img src="assets/img/curly_pink-200x200.webp" alt="" width="200" height="200" loading="lazy"></a>
       </div>
     </div>
-    <nav class="flex flex-col gap-2" aria-label="سالن">
-      <h2 class="text-xs font-bold text-blush mb-2">سالن</h2>
-      <a class="link-u w-fit hover:text-white" href="booking.html">خدمات سالن</a>
-      <a class="link-u w-fit hover:text-white" href="#" data-booking>رزرو نوبت</a>
-      <a class="link-u w-fit hover:text-white" href="gallery.html">گالری نمونه‌کار</a>
-      <a class="link-u w-fit hover:text-white" href="about.html">درباره ما</a>
-    </nav>
-    <nav class="flex flex-col gap-2" aria-label="فروشگاه و آموزشگاه">
-      <h2 class="text-xs font-bold text-blush mb-2">فروشگاه و آموزشگاه</h2>
-      <a class="link-u w-fit hover:text-white" href="shop.html">فروشگاه</a>
-      <a class="link-u w-fit hover:text-white" href="cart.html">سبد خرید</a>
-      <a class="link-u w-fit hover:text-white" href="academy.html">دوره‌های آموزشی</a>
-      <a class="link-u w-fit hover:text-white" href="blog.html">مجله زیبایی</a>
-    </nav>
-    <div class="flex flex-col gap-2">
-      <h2 class="text-xs font-bold text-blush mb-2">تماس</h2>
-      <p class="flex gap-2"><i class="ph-light ph-map-pin text-lg text-blush" aria-hidden="true"></i>[نشانی سالن]</p>
-      <p class="flex gap-2"><i class="ph-light ph-phone text-lg text-blush" aria-hidden="true"></i><span dir="ltr">[شماره تماس]</span></p>
-      <p class="flex gap-2"><i class="ph-light ph-clock text-lg text-blush" aria-hidden="true"></i>شنبه تا چهارشنبه ۹ تا ۲۰</p>
+  </div>
+
+  <!-- خبرنامه و شبکه‌های اجتماعی -->
+  <div class="wrap">
+    <div class="ft-strip">
+      <div class="flex items-center gap-2">
+        <span class="text-xs text-white/60 me-2">ما را دنبال کنید</span>
+        <a href="#" class="ft-social" aria-label="اینستاگرام"><i class="ph-light ph-instagram-logo" aria-hidden="true"></i></a>
+        <a href="#" class="ft-social" aria-label="تلگرام"><i class="ph-light ph-telegram-logo" aria-hidden="true"></i></a>
+        <a href="#" class="ft-social" aria-label="واتس‌اپ"><i class="ph-light ph-whatsapp-logo" aria-hidden="true"></i></a>
+      </div>
+      <form class="ft-news" onsubmit="event.preventDefault(); this.classList.add('is-done');">
+        <label for="ft-email" class="text-xs font-bold text-blush">خبرنامه و تخفیف‌ها</label>
+        <div class="ft-news-row">
+          <input id="ft-email" type="email" required placeholder="ایمیل شما" dir="ltr" autocomplete="email">
+          <button type="submit" aria-label="عضویت در خبرنامه"><i class="ph-light ph-paper-plane-tilt" aria-hidden="true"></i></button>
+        </div>
+        <small class="ft-news-ok">ممنون! به‌زودی خبرتان می‌کنیم.</small>
+      </form>
     </div>
   </div>
-  <div class="wrap flex flex-wrap justify-between gap-3 py-6 border-t border-white/15 text-xs text-white/60">
+
+  <!-- نام بزرگ توخالی -->
+  <div class="ft-word" aria-hidden="true">Elmira Azmoun</div>
+
+  <div class="wrap ft-bottom">
     <span>© المیرا آزمون — همهٔ متن‌ها، قیمت‌ها و تصاویر نمونه‌اند.</span>
-    <nav class="flex gap-4" aria-label="پیوندهای پایانی">
-      <a class="hover:text-white" href="contact.html">تماس</a>
-      <a class="hover:text-white" href="auth.html">ورود</a>
-      <a class="hover:text-white" href="404.html">صفحهٔ ۴۰۴</a>
+    <nav class="flex gap-5" aria-label="پیوندهای پایانی">
+      <a href="contact.html">تماس</a>
+      <a href="auth.html">ورود</a>
+      <a href="404.html">صفحهٔ ۴۰۴</a>
     </nav>
   </div>
 </footer>
@@ -286,7 +339,7 @@
 
 <!-- لایت‌باکس -->
 <div class="lightbox" role="dialog" aria-modal="true" aria-label="نمایش تصویر">
-  <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
+  <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
   <button type="button" class="round-btn lb-btn lb-close top-5 left-5" aria-label="بستن"><i class="ph-light ph-x" aria-hidden="true"></i></button>
   <button type="button" class="round-btn lb-btn lb-prev right-5 top-1/2" aria-label="تصویر قبلی"><i class="ph-light ph-arrow-right" aria-hidden="true"></i></button>
   <button type="button" class="round-btn lb-btn lb-next left-5 top-1/2" aria-label="تصویر بعدی"><i class="ph-light ph-arrow-left" aria-hidden="true"></i></button>

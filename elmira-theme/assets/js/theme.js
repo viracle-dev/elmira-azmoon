@@ -327,6 +327,10 @@
         });
       });
     });
+    // لینک مستقیم به یک دسته: booking.html#hair
+    var want = location.hash.slice(1);
+    var hit = want && chips.filter(function (c) { return c.dataset.cat === want; })[0];
+    if (hit) hit.click();
   });
 
   /* ---------- کشوها (منو، سبد) ---------- */
@@ -516,6 +520,61 @@
     addEventListener('pointermove', function (e) { if (!down) return; var d = e.clientX - sx; if (Math.abs(d) > 4) moved = true; track.scrollLeft = sl - d; });
     addEventListener('pointerup', function () { if (!down) return; down = false; track.style.scrollSnapType = ''; });
     track.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+
+    // نوار پیشرفت (اختیاری): چه بخشی از ریل دیده شده
+    var bar = $('[data-progress]', wrap);
+    function progress() {
+      if (!bar) return;
+      var max = track.scrollWidth - track.clientWidth;
+      var seen = (track.clientWidth + Math.abs(track.scrollLeft)) / track.scrollWidth;
+      bar.style.setProperty('--p', max > 0 ? Math.min(1, seen) : 1);
+    }
+    track.addEventListener('scroll', progress, { passive: true }); addEventListener('resize', progress); progress();
+
+    // پخش خودکار (اختیاری): data-autoplay="میلی‌ثانیه". با hover، فوکوس یا لمس مکث می‌کند و فقط وقتی دیده می‌شود جلو می‌رود.
+    var delay = parseInt(wrap.dataset.autoplay || '0', 10);
+    if (!delay || reduce) return;
+    var paused = false, visible = false, timer;
+    function atEnd() { return Math.abs(track.scrollLeft) + track.clientWidth >= track.scrollWidth - 4; }
+    function tick() {
+      if (paused || !visible || down) return;
+      if (atEnd()) track.scrollTo({ left: 0, behavior: 'smooth' });
+      else track.scrollBy({ left: -step(), behavior: 'smooth' });
+    }
+    function restart() { clearInterval(timer); timer = setInterval(tick, delay); }
+    ['mouseenter', 'focusin', 'touchstart'].forEach(function (ev) { wrap.addEventListener(ev, function () { paused = true; }, { passive: true }); });
+    ['mouseleave', 'focusout'].forEach(function (ev) { wrap.addEventListener(ev, function () { paused = false; restart(); }); });
+    wrap.addEventListener('touchend', function () { setTimeout(function () { paused = false; restart(); }, 2500); }, { passive: true });
+    [prev, next].forEach(function (b) { b && b.addEventListener('click', restart); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { threshold: .35 }).observe(track);
+    else visible = true;
+    restart();
+  });
+
+  /* ---------- درباره: ردیف فعال عکس طاق را عوض می‌کند ---------- */
+  $$('[data-ab]').forEach(function (box) {
+    var rows = $$('[data-ab-row]', box), imgs = $$('[data-ab-img]', box);
+    function on(i) {
+      rows.forEach(function (r) { r.classList.toggle('is-on', r.dataset.abRow === i); });
+      imgs.forEach(function (m) { m.classList.toggle('is-on', m.dataset.abImg === i); });
+    }
+    rows.forEach(function (r) {
+      r.addEventListener('mouseenter', function () { on(r.dataset.abRow); });
+      r.addEventListener('focus', function () { on(r.dataset.abRow); });
+    });
+  });
+
+  /* ---------- منوی قیمت: ردیف فعال عکس طاق وسط را عوض می‌کند ---------- */
+  $$('[data-mn]').forEach(function (box) {
+    var rows = $$('[data-mn-row]', box), imgs = $$('[data-mn-img]', box);
+    function on(i) {
+      rows.forEach(function (r) { r.classList.toggle('is-on', r.dataset.mnRow === i); });
+      imgs.forEach(function (m) { m.classList.toggle('is-on', m.dataset.mnImg === i); });
+    }
+    rows.forEach(function (r) {
+      r.addEventListener('mouseenter', function () { on(r.dataset.mnRow); });
+      r.addEventListener('focus', function () { on(r.dataset.mnRow); });
+    });
   });
 
   /* ---------- چرخش متن (نکته‌ها) ---------- */

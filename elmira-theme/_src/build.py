@@ -157,6 +157,19 @@ def c_member(img, name, role, d="0"):
 </figure>"""
 
 
+def c_teamcard(img, name, role):
+    return f"""<figure class="team-card group">
+  <div class="team-photo zoom img-ph">
+    <img src="@@{img},500,620@@" alt="عکس نمونهٔ {name}" width="500" height="620" loading="lazy" draggable="false">
+    <div class="team-social">
+      <a href="#" class="round-btn !size-10 bg-white !text-deep !border-0 hover:!bg-blush" aria-label="اینستاگرام {name}"><i class="ph-light ph-instagram-logo" aria-hidden="true"></i></a>
+      <a href="gallery.html" class="round-btn !size-10 bg-white !text-deep !border-0 hover:!bg-blush" aria-label="نمونه‌کارهای {name}"><i class="ph-light ph-images" aria-hidden="true"></i></a>
+    </div>
+  </div>
+  <figcaption><strong>{name}</strong><small>{role}</small></figcaption>
+</figure>"""
+
+
 def c_review(name, text, star="5", sub=""):
     return f"""<figure class="snap-start flex-none w-[82vw] sm:w-[330px] flex gap-4 bg-card rounded-xl p-6 select-none">
   <figcaption class="[writing-mode:vertical-rl] text-[11px] font-bold text-wine-ink pe-3 border-e border-line">{name}</figcaption>
@@ -231,7 +244,7 @@ def c_steps(kind, current):
 
 COMPONENTS = {
     "steps": c_steps,
-    "product": c_product, "member": c_member, "review": c_review, "post": c_post,
+    "product": c_product, "member": c_member, "teamcard": c_teamcard, "review": c_review, "post": c_post,
     "course": c_course, "service": c_service, "stars": stars,
 }
 
@@ -243,27 +256,67 @@ def expand(m):
     return COMPONENTS[name](*[a.strip() for a in args.split("|")])
 
 
-def page_hero(h):
+# تصویر، آیکون و کارت شیشه‌ای هیروی هر صفحهٔ داخلی، و دکمهٔ اصلی آن
+# (عکس اصلی، عکس گرد، آیکون، تیتر کارت، زیرنویس کارت، دکمه: (متن، زیرمتن، لینک، رزرو؟) یا None)
+PAGE_VISUAL = {
+    "about":          ("mirror",          "p_bun",       "ph-heart",           "از ۲۰۲۴ کنار شما",    "سالن · فروشگاه · آموزشگاه", ("رزرو نوبت آنلاین", "خدمت، کارشناس و ساعت را انتخاب کنید", "#", True)),
+    "academy":        ("brushes",         "eye_makeup",  "ph-graduation-cap",  "کلاس‌های حضوری",      "تمرین روی مدل واقعی",       None),
+    "account":        ("skinglow",        "cream",       "ph-user-circle",     "پنل کاربری",          "سفارش‌ها و دوره‌ها",         None),
+    "blog":           ("oil",             "dropper",     "ph-book-open-text",  "مجلهٔ زیبایی",        "نکته از کارشناس‌های سالن",   None),
+    "blog-single":    ("facial",          "cream_swipe", "ph-pen-nib",         "نوشتهٔ کارشناس سالن", "مراقبت پوست",               None),
+    "booking":        ("balayage",        "nailart",     "ph-scissors",        "مو، پوست و ناخن",     "رزرو آنلاین نوبت",          ("رزرو نوبت آنلاین", "خدمت، کارشناس و ساعت را انتخاب کنید", "#", True)),
+    "cart":           ("cosmetics",       "green_jars",  "ph-truck",           "ارسال رایگان",        "برای خرید بالای ۱ میلیون تومان", None),
+    "checkout":       ("cream",           "serum",       "ph-lock-key",        "پرداخت امن",          "درگاه بانکی",               None),
+    "contact":        ("interior_chairs", "mirror",      "ph-clock",           "شنبه تا چهارشنبه",    "۹ صبح تا ۸ شب",             None),
+    "course-single":  ("face_makeup",     "brushes",     "ph-calendar-check",  "۱۲ جلسهٔ حضوری",      "تمرین روی مدل واقعی",       ("ثبت‌نام در دوره", "ثبت‌نام آنلاین در سه مرحله", "enroll.html", False)),
+    "enroll":         ("palette",         "brushes",     "ph-certificate",     "ثبت‌نام آنلاین",      "در سه مرحلهٔ کوتاه",        None),
+    "gallery":        ("curly_pink",      "redhair",     "ph-images",          "نمونه‌کار واقعی",     "از کار روزانهٔ سالن",        ("رزرو نوبت آنلاین", "خدمت، کارشناس و ساعت را انتخاب کنید", "#", True)),
+    "product-single": ("serum",           "dropper",     "ph-seal-check",      "انتخاب کارشناس",      "همان محصول سالن",           None),
+    "service-single": ("eye_makeup",      "face_makeup", "ph-sparkle",         "میکاپ عروس",          "با مشاورهٔ پیش از مراسم",    ("رزرو همین خدمت", "مشاوره، تست و اجرای روز مراسم", "#", True)),
+    "shop":           ("green_jars",      "serum",       "ph-storefront",      "محصولات منتخب",       "همان‌هایی که سالن استفاده می‌کند", None),
+}
+
+
+def page_hero(h, slug=""):
     crumbs = h.get("crumbs", [])
     parts = []
     for i, (label, href) in enumerate(crumbs):
         if i:
-            parts.append('<span aria-hidden="true">/</span>')
+            parts.append('<i class="ph-light ph-caret-left" aria-hidden="true"></i>')
         if href:
             parts.append(f'<a href="{href}" class="link-u">{label}</a>')
         else:
-            parts.append(f'<span aria-current="page" class="text-white">{label}</span>')
-    outline = h.get("outline", "")
-    sub = f'<p class="mt-5 max-w-xl text-white/75" data-reveal="up" style="--d:3">{h["sub"]}</p>' if h.get("sub") else ""
+            parts.append(f'<span aria-current="page">{label}</span>')
+    sub = f'<p class="ph2-sub" data-reveal="up" style="--d:3">{h["sub"]}</p>' if h.get("sub") else ""
+    vis = PAGE_VISUAL.get(slug)
+    photo, cta = "", ""
+    if vis:
+        main, orb, icon, chip_t, chip_s, action = vis
+        if action:
+            label, small, href, booking = action
+            attr = " data-booking" if booking else ""
+            cta = f"""<div class="bh-actions ph2-actions" data-reveal="up" style="--d:4">
+        <a href="{href}"{attr} class="bh-book" data-magnetic><span class="bh-book-text"><b>{label}</b><small>{small}</small></span><span class="bh-book-ic" aria-hidden="true"><i class="ph-light ph-arrow-up-left"></i></span></a>
+        <a href="contact.html" class="bh-ask"><span class="bh-ask-ic" aria-hidden="true"><i class="ph-light ph-chat-circle-text"></i></span><span><b>مشاوره و تماس</b><small>پیش از نوبت یا ثبت‌نام بپرسید</small></span></a>
+      </div>"""
+        photo = f"""
+    <div class="ph2-photo" data-reveal="up" style="--d:2" aria-hidden="true">
+      <img src="@@{main},760,900@@" alt="" width="760" height="900" fetchpriority="high">
+      <span class="ph2-orb"><svg class="hero-orb-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48"/></svg><img src="@@{orb},200,200@@" alt="" width="200" height="200" loading="lazy"></span>
+      <span class="ph2-chip"><span class="ph2-chip-ic"><i class="ph-light {icon}"></i></span><span><b>{chip_t}</b><small>{chip_s}</small></span></span>
+    </div>"""
     return f"""
-<section class="grad spotlight page-hero" data-hero>
-  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
-  <span class="outline-text font-display absolute -bottom-6 md:-bottom-12 left-2 md:left-8 text-[26vw] md:text-[15rem] leading-none pointer-events-none select-none" aria-hidden="true" data-parallax="-.12">{outline}</span>
-  <div class="wrap relative">
-    <nav class="crumbs" aria-label="مسیر صفحه" data-reveal="up">{''.join(parts)}</nav>
-    <h1 class="font-display text-5xl md:text-7xl leading-[1.05] mt-4" data-split>{h['title']}</h1>
-    {sub}
-    {h.get('extra', '')}
+<section class="ph2" data-hero>
+  <div class="bh-pattern" aria-hidden="true"></div>
+  <div class="wrap ph2-grid{' has-visual' if vis else ''}">
+    <div class="ph2-main">
+      <span class="logo-mark ph2-watermark" aria-hidden="true"></span>
+      <nav class="crumbs ph-crumbs" aria-label="مسیر صفحه" data-reveal="up">{''.join(parts)}</nav>
+      <h1 class="ph2-title" data-split>{h['title']}</h1>
+      {sub}
+      {h.get('extra', '')}
+      {cta}
+    </div>{photo}
   </div>
 </section>
 """
@@ -289,7 +342,7 @@ def build():
         if meta.get("nav"):
             header = header.replace(f'data-nav="{meta["nav"]}"', f'data-nav="{meta["nav"]}" aria-current="page"')
 
-        hero = page_hero(meta["hero"]) if meta.get("hero") else ""
+        hero = page_hero(meta["hero"], p.stem) if meta.get("hero") else ""
         main = f'<main id="main">\n{hero}\n{body}\n</main>\n'
 
         if layout == "bare":
