@@ -1,0 +1,167 @@
+/* ==========================================================
+   هماهنگی بلاک‌های گوتنبرگ با طرح المیرا آزمون
+   theme.css همان استایل طرح است. این فایل فقط فاصلهٔ بین خروجی بلاک‌ها
+   (figure، wp-block-*) و ساختار طرح را پر می‌کند، به‌علاوهٔ سربرگ، پانویس و کشوها.
+   ========================================================== */
+
+/* ---------- عمومی ---------- */
+.wrap { margin-inline: auto; width: 100%; max-width: 1240px; padding-inline: 1rem; }
+@media (width >= 768px) { .wrap { padding-inline: 2rem; } }
+.wp-site-blocks > * { margin-block: 0; }
+.wp-site-blocks { padding: 0; }
+:where(.wp-site-blocks) :where(.wp-block-group, .wp-block-elmira-box) { margin-block: 0; }
+.wp-block-image { margin: 0; }
+.wp-block-image img { box-sizing: border-box; }
+figure.wp-block-image.size-full img { height: auto; }
+.wp-block-heading { margin: 0; }
+.wp-block-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+.wp-block-buttons > .wp-block-button { margin: 0; }
+.d-1 { --d: 1; } .d-2 { --d: 2; } .d-3 { --d: 3; } .d-4 { --d: 4; } .d-5 { --d: 5; }
+.font-display { font-family: "Markazi Text", "Vazirmatn", serif; font-weight: 500; }
+.w-fit { width: fit-content; }
+.inline-grid { display: inline-grid; }
+.screen-reader-text:not(:focus) { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- دکمهٔ هسته با سبک‌های طرح (is-style-*) ---------- */
+.wp-block-buttons > .wp-block-button { display: inline-flex; }
+.wp-block-button > .wp-block-button__link { vertical-align: top; }
+.wp-block-button[class*="is-style-"]:where(:not(.is-style-link):not(.is-style-arrow)) > .wp-block-button__link {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 10px 24px; border-radius: 8px; border: 1px solid transparent;
+  font-weight: 600; font-size: 14px; line-height: 1.2; white-space: nowrap; cursor: pointer; text-decoration: none;
+  transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), transform .2s var(--ease), box-shadow .25s var(--ease);
+}
+.wp-block-button[class*="is-style-"]:where(:not(.is-style-link):not(.is-style-arrow)) > .wp-block-button__link::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / .45) 50%, transparent 70%);
+  transform: translateX(120%); transition: transform .8s var(--ease-out);
+}
+.wp-block-button[class*="is-style-"] > .wp-block-button__link:hover::before { transform: translateX(-120%); }
+.wp-block-button[class*="is-style-"] > .wp-block-button__link:active { transform: scale(.97); }
+.wp-block-button.btn-sm > .wp-block-button__link { min-height: 38px; padding: 6px 16px; font-size: 13px; }
+.wp-block-button.btn-lg > .wp-block-button__link { min-height: 56px; padding: 14px 30px; font-size: 15px; }
+.wp-block-button.is-style-blush > .wp-block-button__link { background: var(--blush); color: var(--deep); }
+.wp-block-button.is-style-blush > .wp-block-button__link:hover { background: var(--blush-2); box-shadow: 0 12px 26px -12px rgb(210 161 161 / .8); }
+.wp-block-button.is-style-dark > .wp-block-button__link { background: var(--deep); color: #fff; }
+html.dark .wp-block-button.is-style-dark > .wp-block-button__link { background: #f5eced; color: var(--deep); }
+.wp-block-button.is-style-dark > .wp-block-button__link:hover { box-shadow: 0 12px 26px -14px rgb(61 17 40 / .8); }
+.wp-block-button.is-style-outline > .wp-block-button__link { border-color: var(--ink); color: var(--ink); background: transparent; }
+.wp-block-button.is-style-outline > .wp-block-button__link:hover { background: var(--ink); color: var(--bg); }
+.wp-block-button.is-style-ghost > .wp-block-button__link { border-color: rgb(255 255 255 / .45); color: #fff; }
+.wp-block-button.is-style-ghost > .wp-block-button__link:hover { background: #fff; color: var(--deep); }
+.wp-block-button.is-style-soft > .wp-block-button__link { background: var(--bg-2); color: var(--ink); }
+.wp-block-button.is-style-soft > .wp-block-button__link:hover { background: var(--tint); }
+.wp-block-button.w-full, .wp-block-button.w-full > .wp-block-button__link { width: 100%; }
+.wp-block-buttons:has(> .w-full) { width: 100%; }
+
+/* لینک‌های متنی با فلش */
+.wp-block-button.is-style-link > .wp-block-button__link { display: inline-flex; align-items: center; gap: 8px; padding: 0; font-weight: 600; color: var(--wine-ink); background: none; }
+.wp-block-button.is-style-arrow > .wp-block-button__link { display: inline-flex; align-items: center; gap: 8px; padding: 0 0 3px; font-size: 14px; font-weight: 600; background: none; color: inherit; border-radius: 0; border-bottom: 1px solid currentColor; }
+
+/* آیکون دکمه با کلاس ic-نام (از فونت Phosphor) */
+.wp-block-button[class*="ic-"] > .wp-block-button__link::after { font-family: "Phosphor-Light" !important; font-weight: normal; font-style: normal; line-height: 1; font-size: 18px; transition: transform .35s var(--ease-out); }
+.wp-block-button.ic-arrow-up-left > .wp-block-button__link::after { content: "\e090"; }
+.wp-block-button.ic-arrow-left > .wp-block-button__link::after { content: "\e058"; }
+.wp-block-button.ic-calendar-check > .wp-block-button__link::after { content: "\e712"; }
+.wp-block-button[class*="ic-arrow"] > .wp-block-button__link:hover::after { transform: translateX(-5px); }
+.wp-block-button.is-style-link[class*="ic-"] > .wp-block-button__link::after,
+.wp-block-button.is-style-arrow[class*="ic-"] > .wp-block-button__link::after { font-size: 1em; transition: transform .4s var(--ease-out); }
+
+/* ---------- متن‌های دوخطی (b + small) داخل کارت‌ها ---------- */
+.stack { display: flex; flex-direction: column; }
+
+/* ---------- جزئیات (آکاردئون طرح) ---------- */
+.wp-block-details.is-style-acc { border-bottom: 1px solid var(--line); }
+.wp-block-details.is-style-acc summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0; font-weight: 600; cursor: pointer; list-style: none; }
+.wp-block-details.is-style-acc summary::-webkit-details-marker { display: none; }
+.wp-block-details.is-style-acc summary::after { content: ""; flex: none; width: 16px; height: 16px;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+  transition: background-size .4s var(--ease-out); }
+.wp-block-details.is-style-acc[open] summary::after { background-size: 100% 1.5px, 1.5px 0; }
+.wp-block-details.is-style-acc[open] summary { color: var(--wine-ink); }
+.wp-block-details.is-style-acc > :not(summary) { padding-bottom: 18px; color: var(--ink-2); font-size: 14px; }
+.wp-block-details.is-style-acc::details-content { block-size: 0; overflow: hidden; transition: block-size .45s var(--ease-out), content-visibility .45s allow-discrete; }
+.wp-block-details.is-style-acc[open]::details-content { block-size: auto; }
+@supports (interpolate-size: allow-keywords) { :root { interpolate-size: allow-keywords; } }
+.grad .wp-block-details.is-style-acc { border-color: rgb(255 255 255 / .2); }
+.grad .wp-block-details.is-style-acc[open] summary { color: var(--blush-soft); }
+.grad .wp-block-details.is-style-acc > :not(summary) { color: rgb(255 255 255 / .75); }
+
+/* ---------- سربرگ ---------- */
+.site-header { margin: 0; }
+.hdr-row { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.hdr-row > .brand { flex-shrink: 0; }
+.hdr-row .hdr-nav { display: none; }
+@media (width >= 1024px) { .hdr-row .hdr-nav { display: flex; align-items: center; gap: .25rem; } }
+.hdr-nav .wp-block-navigation__container { display: flex; align-items: center; gap: .25rem; }
+.hdr-nav .wp-block-navigation-item__content { position: relative; display: block; padding: 6px 10px; font-size: 14px; opacity: .82; transition: opacity .2s; }
+.hdr-nav .wp-block-navigation-item__content:hover,
+.hdr-nav .current-menu-item > .wp-block-navigation-item__content { opacity: 1; }
+.hdr-nav .wp-block-navigation-item__content::after { content: ""; position: absolute; inset-inline: 10px; bottom: 0; height: 1px; background: var(--blush); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease-out); }
+.hdr-nav .wp-block-navigation-item__content:hover::after,
+.hdr-nav .current-menu-item > .wp-block-navigation-item__content::after { transform: scaleX(1); transform-origin: right; }
+.hdr-actions { display: flex; align-items: center; gap: .125rem; }
+.hdr-account { display: none !important; }
+@media (width >= 640px) { .hdr-account { display: inline-grid !important; } }
+.hdr-book { display: none !important; margin-inline-start: .5rem; }
+@media (width >= 768px) { .hdr-book { display: inline-flex !important; } }
+@media (width >= 1024px) { .hdr-menu { display: none !important; } }
+.cart-count[data-n="0"] { display: none; }
+
+/* ---------- کشوها ---------- */
+.drawer-head { display: flex; align-items: center; justify-content: space-between; height: 76px; padding-inline: 1.25rem; border-bottom: 1px solid var(--line); flex: none; }
+.nav-drawer .drawer-head { border-color: rgb(255 255 255 / .15); }
+.drawer-title { font-size: 1.5rem; line-height: 2rem; }
+.drawer-body { flex: 1; overflow-y: auto; padding-inline: 1.25rem; }
+.nav-drawer .drawer-body { padding-block: 1rem; }
+.drawer-foot { padding: 1.25rem; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: .75rem; flex: none; }
+.nav-drawer .drawer-foot { border-color: rgb(255 255 255 / .15); }
+.drawer .w-full { width: 100%; }
+.dn-nav .wp-block-navigation__container { display: flex; flex-direction: column; align-items: stretch; gap: 0; width: 100%; }
+.dn-nav, .dn-nav .wp-block-navigation-item { width: 100%; }
+.dn-nav .wp-block-navigation-item__content { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 14px 0; border-bottom: 1px solid rgb(255 255 255 / .12); font-size: 20px; font-family: "Markazi Text", serif;
+  opacity: 0; transform: translateX(-20px); transition: opacity .4s, transform .5s var(--ease-out); }
+.dn-nav .wp-block-navigation-item__content::after { content: "\e058"; font-family: "Phosphor-Light" !important; font-size: 1rem; line-height: 1; }
+.drawer.is-open .dn-nav .wp-block-navigation-item__content { opacity: 1; transform: none; }
+.drawer.is-open .dn-nav li:nth-child(1) a { transition-delay: .08s; } .drawer.is-open .dn-nav li:nth-child(2) a { transition-delay: .12s; }
+.drawer.is-open .dn-nav li:nth-child(3) a { transition-delay: .16s; } .drawer.is-open .dn-nav li:nth-child(4) a { transition-delay: .2s; }
+.drawer.is-open .dn-nav li:nth-child(5) a { transition-delay: .24s; } .drawer.is-open .dn-nav li:nth-child(6) a { transition-delay: .28s; }
+.drawer.is-open .dn-nav li:nth-child(7) a { transition-delay: .32s; } .drawer.is-open .dn-nav li:nth-child(8) a { transition-delay: .36s; }
+.drawer.is-open .dn-nav li:nth-child(9) a { transition-delay: .4s; }
+.mini-img { width: 4rem; height: 4rem; border-radius: .5rem; object-fit: cover; }
+.mini-text { flex: 1; font-size: .875rem; line-height: 1.43; }
+.mini-name { font-weight: 600; }
+.mini-meta { color: var(--ink-2); }
+.mini-remove { color: var(--ink-2); }
+.mini-remove:hover { color: var(--wine); }
+.mini-empty { padding: 2rem 0; text-align: center; color: var(--ink-2); font-size: .875rem; }
+.mini-sum { display: flex; justify-content: space-between; font-size: .875rem; }
+.mini-sum span { color: var(--ink-2); }
+
+/* ---------- پانویس ---------- */
+.site-footer { margin: 0; }
+.ft-top { padding-top: 3rem; }
+.ft-cta-title { margin-top: .75rem; font-size: 2.25rem; line-height: 1.25; }
+@media (width >= 768px) { .ft-cta-title { font-size: 2.8rem; } }
+.ft-cta-lead { margin-top: .75rem; max-width: 40ch; font-size: .875rem; line-height: 1.75rem; color: rgb(255 255 255 / .7); }
+.ft-cta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 1.75rem; }
+.ft-map-txt { display: flex; flex-direction: column; gap: 2px; }
+.ft-map-txt b { font-size: 14px; font-weight: 600; }
+.ft-map-txt small { font-size: 12px; color: rgb(255 255 255 / .7); }
+.ft-logo { width: fit-content; color: var(--blush); }
+.ft-logo .logo-full { width: 112px; }
+.ft-about { max-width: 34ch; font-size: .875rem; line-height: 1.75rem; color: rgb(255 255 255 / .7); }
+.ft-col .wp-block-navigation__container { display: flex; flex-direction: column; align-items: flex-start; gap: 11px; }
+.ft-col .wp-block-navigation-item__content { width: fit-content; color: rgb(255 255 255 / .72); transition: color .25s var(--ease), transform .3s var(--ease-out); }
+.ft-col .wp-block-navigation-item__content::before { content: "—"; display: inline-block; width: 0; overflow: hidden; vertical-align: bottom; color: var(--blush); transition: width .3s var(--ease-out); }
+.ft-col .wp-block-navigation-item__content:hover { color: #fff; transform: translateX(-4px); }
+.ft-col .wp-block-navigation-item__content:hover::before { width: 1.2em; }
+.ft-col .wp-block-navigation-item { display: block; }
+.ft-cline { display: flex; align-items: flex-start; gap: 10px; color: rgb(255 255 255 / .78); line-height: 1.6; }
+.ft-cline small { color: rgb(255 255 255 / .55); }
+.ft-follow { display: flex; align-items: center; gap: .5rem; }
+.ft-follow-label { margin-inline-end: .5rem; font-size: .75rem; color: rgb(255 255 255 / .6); }
+.ft-news-label { font-size: .75rem; line-height: 1rem; font-weight: 700; color: var(--blush); }
+.ft-bottom-nav .wp-block-navigation__container { display: flex; gap: 1.25rem; }
+.ft-bottom p { margin: 0; }

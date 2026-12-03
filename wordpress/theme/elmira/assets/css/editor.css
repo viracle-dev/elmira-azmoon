@@ -1,0 +1,13 @@
+/* ==========================================================
+   فقط داخل ویرایشگر: اجزای پنهان یا شناور طرح قابل دیدن و ویرایش شوند.
+   ========================================================== */
+.rot-src { display: block !important; margin-top: 1rem; padding: 1rem; border: 1px dashed var(--line); border-radius: 12px; font-size: 13px; }
+.rot-src::before { content: "فهرست نکته‌ها (هر پاراگراف یک نکته؛ در سایت خودکار می‌چرخد)"; display: block; margin-bottom: .5rem; font-weight: 700; color: var(--wine-ink); }
+.site-header { position: relative !important; background: #2a0b1b; }
+.drawer { position: relative !important; transform: none !important; visibility: visible !important; inset: auto !important; width: 100% !important; height: auto !important; max-width: 420px; margin: 1rem auto; }
+.m-book { position: relative !important; transform: none !important; display: block !important; }
+.curtain, .cursor-dot, .cursor-ring { display: none !important; }
+.elmira-ssr > * { pointer-events: none; }
+.is-elmira-link { cursor: text; }
+.wp-block-elmira-box:empty, .wp-block-elmira-box > .block-list-appender:only-child { min-height: 24px; }
+.ph2 { padding-top: 32px; }

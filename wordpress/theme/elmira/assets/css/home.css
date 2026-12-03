@@ -1,0 +1,185 @@
+/* ==========================================================
+   بخش‌های صفحهٔ اصلی
+   معادل کلاس‌های Tailwind طرح اصلی، با نام‌های معنادار روی بلاک‌ها.
+   ========================================================== */
+
+/* ---------- سردر ---------- */
+.bh-team-faces > figure + figure { margin-inline-start: -10px; }
+.bh-team-faces > figure { flex: none; }
+.bh-pick > p { display: flex; flex-direction: column; gap: 4px; }
+.bh-tile-text { display: flex; flex-direction: column; gap: 3px; }
+
+/* ---------- درباره ---------- */
+.ab-arch figure.is-on img { opacity: 1; transform: none; }
+.ab-detail > figure, figure.fill { width: 100%; height: 100%; }
+
+/* ---------- خدمات ---------- */
+.svc { padding-bottom: 6rem; }
+.svc-head, .shop-head { margin-bottom: 3rem; }
+.sec-title { font-size: 2.25rem; line-height: 2.5rem; }
+.svc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; row-gap: 2.5rem; }
+@media (width >= 1024px) { .svc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2rem; } }
+.svc-card { display: block; text-align: center; }
+.svc-img { aspect-ratio: 10 / 7; border-radius: .5rem; margin-bottom: 1rem; }
+.svc-img img { width: 100%; height: 100%; object-fit: cover; }
+.svc-name { font-size: 1.5rem; line-height: 2rem; }
+.svc-sub { font-size: .75rem; line-height: 1rem; color: var(--ink-2); }
+
+/* منوی قیمت */
+.mn-arch figure.is-on img { opacity: 1; transform: none; }
+.mn-foot > p { margin: 0; }
+.mn-foot .wp-block-buttons { display: contents; }
+.mn-foot .wp-block-button.mn-all-btn > .wp-block-button__link { font-size: inherit; gap: 6px; padding-bottom: 2px; color: var(--ink); }
+
+/* ---------- دو کارت ویژه ---------- */
+.feat { padding-top: 1rem; padding-bottom: 5rem; background: linear-gradient(180deg, var(--bg) 0 30%, var(--tint) 30%); }
+.feat-grid { display: grid; gap: 1.5rem; }
+@media (width >= 768px) { .feat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.feat-card { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: .75rem; overflow: hidden; color: #fff; }
+.feat-img, .feat-img img { width: 100%; height: 100%; }
+.feat-img img { object-fit: cover; }
+.feat-tag { position: absolute; top: 1.25rem; right: 1.25rem; z-index: 10; }
+.feat-txt { position: absolute; z-index: 10; bottom: 1.25rem; right: 1.5rem; left: 5rem; line-height: 1.375; }
+.feat-txt strong { display: block; font-family: "Markazi Text", "Vazirmatn", serif; font-size: 1.875rem; line-height: 2.25rem; font-weight: 500; }
+.feat-txt small { color: rgb(255 255 255 / .75); }
+.feat-go { position: absolute; z-index: 10; bottom: 1.5rem; left: 1.5rem; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / .5); font-size: 1.25rem; line-height: 1.75rem;
+  transition: color .5s cubic-bezier(.4, 0, .2, 1), background-color .5s cubic-bezier(.4, 0, .2, 1), rotate .5s cubic-bezier(.4, 0, .2, 1); }
+.feat-card:hover .feat-go { background: #fff; color: var(--deep); rotate: -45deg; }
+
+/* ---------- فروشگاه (مجموعهٔ محصولات ووکامرس) ---------- */
+.shop-sec { padding-block: 5rem; background: linear-gradient(180deg, var(--tint), var(--bg-2)); }
+.pc-grid .wc-block-product-template { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; row-gap: 2.5rem; margin: 0; padding: 0; list-style: none; }
+@media (width >= 1024px) { .pc-grid .wc-block-product-template { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; } }
+.pc-grid .wc-block-product-template > li { width: auto !important; max-width: none !important; margin: 0 !important; padding: 0; }
+.pc-grid li:nth-child(4n+2) .pc-card { --d: 1; } .pc-grid li:nth-child(4n+3) .pc-card { --d: 2; } .pc-grid li:nth-child(4n+4) .pc-card { --d: 3; }
+.pc-media { position: relative; border-radius: .75rem; aspect-ratio: 1; }
+.pc-img, .pc-img a, .pc-img img { display: block; width: 100%; height: 100% !important; margin: 0 !important; border-radius: 0 !important; }
+.pc-img img { object-fit: cover; aspect-ratio: auto !important; }
+.pc-tag { position: absolute; top: .75rem; right: .75rem; z-index: 10; pointer-events: none; }
+.pc-tag .wp-block-post-terms__separator { display: none; }
+.pc-heart { position: absolute !important; top: .75rem; left: .75rem; z-index: 10; }
+.pc-add { position: absolute !important; inset-inline: .75rem; bottom: .75rem; z-index: 10; margin: 0 !important; width: auto !important;
+  transform: translateY(150%); transition: transform .5s cubic-bezier(.4, 0, .2, 1); }
+.pc-card:hover .pc-add, .pc-card:focus-within .pc-add { transform: none; }
+@media (hover: none) { .pc-add { transform: none; } }
+.pc-add .wc-block-components-product-button__button {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
+  min-height: 38px; padding: 6px 16px; border-radius: 8px; border: 1px solid transparent;
+  font-family: inherit; font-weight: 600; font-size: 13px; line-height: 1.2; white-space: nowrap; cursor: pointer;
+  background: var(--deep); color: #fff;
+  transition: background-color .25s var(--ease), color .25s var(--ease), box-shadow .25s var(--ease), transform .2s var(--ease); }
+html.dark .pc-add .wc-block-components-product-button__button { background: #f5eced; color: var(--deep); }
+.pc-add .wc-block-components-product-button__button:hover { box-shadow: 0 12px 26px -14px rgb(61 17 40 / .8); }
+.pc-add .wc-block-components-product-button__button::before { content: "\e29c"; font-family: "Phosphor-Light" !important; font-size: 18px; line-height: 1; }
+.pc-add .added_to_cart, .pc-add .wc-block-components-product-button__button .wc-block-components-spinner { display: none; }
+.pc-info { padding-top: 1rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: .125rem; }
+.pc-cat { font-size: 11px; font-weight: 700; color: var(--wine-ink); line-height: 1.9; }
+.pc-cat .wp-block-post-terms__separator { display: none; }
+.pc-title { font-size: 1.25rem; line-height: 1.375; margin: 0; }
+.pc-title a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .45s var(--ease-out); }
+.pc-title a:hover { background-size: 100% 1px; background-position: 100% 100%; }
+.pc-rating { margin: 0 !important; font-size: 13px; line-height: 1.9; }
+.pc-rating .wc-block-components-product-rating__container { line-height: inherit; margin: 0; }
+.pc-price .wc-block-components-product-price { font-size: inherit; line-height: inherit; }
+.pc-rating .wc-block-components-product-rating { margin: 0; }
+.pc-rating .wc-block-components-product-rating__container { justify-content: center; }
+.pc-rating .wc-block-components-product-rating__stars { position: relative; width: auto; height: auto; margin: 0; overflow: visible; font-family: inherit !important; font-size: 13px; line-height: 1.9; letter-spacing: 1px; color: var(--line); }
+.pc-rating .wc-block-components-product-rating__stars::before { content: "★★★★★"; position: static; font-family: inherit; color: var(--line); opacity: 1; letter-spacing: 1px; }
+.pc-rating .wc-block-components-product-rating__stars > span { position: absolute; top: 0; right: 0; left: auto; height: 100%; overflow: hidden; padding: 0; font-size: 0; }
+.pc-rating .wc-block-components-product-rating__stars > span::before { content: "★★★★★"; position: absolute; top: 0; right: 0; left: auto; font-family: inherit; font-size: 13px; letter-spacing: 1px; color: var(--wine-ink); white-space: nowrap; }
+.pc-rating .wc-block-components-product-rating__reviews_count { display: none; }
+.pc-price { font-size: .875rem; line-height: 1.25rem; font-weight: 600; margin: 0 !important; }
+.pc-price .wc-block-components-product-price { display: inline-flex; flex-direction: row-reverse; align-items: baseline; gap: .3em; }
+.pc-price del { color: var(--ink-2); font-weight: 400; font-size: .75rem; }
+.pc-price del .woocommerce-Price-currencySymbol { display: none; }
+.pc-price ins { text-decoration: none; background: none; }
+.shop-more { justify-content: center; margin-top: 3rem; }
+
+/* ---------- کیفیت ---------- */
+.q-grid { display: grid; align-items: center; }
+@media (width >= 1024px) { .q-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.q-text { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; padding: 4rem 1rem; }
+@media (width >= 768px) { .q-text { padding-inline: 2rem; } }
+@media (width >= 1024px) { .q-text { padding-block: 6rem; padding-inline-start: max(2rem, calc((100vw - 1240px) / 2 + 2rem)); padding-inline-end: 4rem; } }
+.q-title { font-size: 3rem; line-height: 1.25; }
+@media (width >= 768px) { .q-title { font-size: 3.75rem; } }
+.q-lead { max-width: 28rem; color: rgb(255 255 255 / .7); line-height: 2rem; }
+.q-acc { width: 100%; max-width: 28rem; }
+.q-acc .wp-block-details.is-style-acc summary { font-size: .875rem; line-height: 1.25rem; }
+.q-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: .5rem; }
+.chip-txt { line-height: 1.25; }
+.chip-txt b { display: block; font-size: .875rem; line-height: 1.25rem; }
+.chip-txt small { font-size: 11px; color: rgb(255 255 255 / .65); }
+
+/* ---------- نکته‌ها ---------- */
+.tips { border-bottom: 1px solid var(--line); }
+.tips-row { display: flex; flex-direction: column; gap: .75rem; padding-block: 1.5rem; }
+@media (width >= 768px) { .tips-row { flex-direction: row; align-items: center; gap: 2rem; } }
+.tips-title { font-size: 1.5rem; line-height: 2rem; white-space: nowrap; }
+@media (width >= 768px) { .tips-title { padding-inline-end: 2rem; border-inline-end: 1px solid var(--line); } }
+.tips-ctrl { flex: 1; display: flex; align-items: center; gap: .5rem; }
+.round-btn.tips-btn { width: 2.5rem; height: 2.5rem; border: 0; flex: none; }
+.tips-out { flex: 1; text-align: center; font-size: .875rem; line-height: 1.25rem; color: var(--ink-2); }
+.tips-out strong { color: var(--ink); }
+.rot-src { display: none; }
+
+/* ---------- تیم ---------- */
+.team-sec { padding-block: 6rem; overflow: hidden; }
+.team-grid { display: grid; gap: 3rem; align-items: center; }
+@media (width >= 1024px) { .team-grid { grid-template-columns: 1.25fr 1fr; gap: 4rem; } .team-text { order: 9999; } }
+.team-text { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+.team-title { font-size: 3rem; line-height: 1.25; }
+@media (width >= 768px) { .team-title { font-size: 3.75rem; } }
+.team-lead { max-width: 40ch; color: var(--ink-2); line-height: 2rem; }
+.team-stats { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; font-size: .875rem; line-height: 1.25rem; }
+.team-stars { background: var(--blush); color: var(--deep) !important; border-radius: 999px; padding-inline: .75rem; }
+.team-count { font-weight: 700; }
+.team-note { font-size: .75rem; line-height: 1rem; color: var(--ink-2); }
+.team-nav { display: flex; align-items: center; gap: .75rem; margin-top: .5rem; }
+.team-all { margin-top: .25rem; }
+.team-all > .wp-block-button__link { gap: .25rem; font-size: .875rem; line-height: 1.25rem;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .45s var(--ease-out); }
+.team-all > .wp-block-button__link:hover { background-size: 100% 1px; background-position: 100% 100%; }
+.team-all > .wp-block-button__link::after { font-size: 1em !important; }
+.round-btn.soc-btn { width: 2.5rem; height: 2.5rem; background: #fff; color: var(--deep); border: 0; }
+.round-btn.soc-btn:hover { background: var(--blush); color: var(--deep); }
+.team-card figcaption p { margin: 0; }
+
+/* ---------- نظرات ---------- */
+.rv-sec { padding-block: 6rem; background: var(--tint); }
+.rv-grid { display: grid; gap: 2.5rem; align-items: center; }
+@media (width >= 1024px) { .rv-grid { grid-template-columns: 260px 1fr; } }
+.rv-head { display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; }
+.rv-title { font-size: 3rem; line-height: 1.25; }
+.rv-nav { display: flex; gap: .5rem; margin-top: .75rem; }
+.round-btn.rv-btn { border-color: var(--ink-2); }
+.rv-track { display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; min-width: 0; }
+.rv-track::-webkit-scrollbar { display: none; }
+.rv-card { scroll-snap-align: start; flex: none; width: 82vw; display: flex; gap: 1rem; background: var(--card); border-radius: .75rem; padding: 1.5rem; user-select: none; }
+@media (width >= 640px) { .rv-card { width: 330px; } }
+.rv-name { writing-mode: vertical-rl; font-size: 11px; font-weight: 700; color: var(--wine-ink); padding-inline-end: .75rem; border-inline-end: 1px solid var(--line); }
+.rv-body { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
+.rv-quote { font-size: .875rem; color: var(--ink-2); line-height: 2rem; }
+
+/* ---------- مجله ---------- */
+.blog-sec { padding-block: 6rem; }
+.blog-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 2.5rem; }
+.blog-head .sec-title { margin-top: .5rem; }
+.blog-grid { display: grid; gap: 2rem; margin: 0; padding: 0; list-style: none; }
+@media (width >= 768px) { .blog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.blog-grid > li { margin: 0; }
+.blog-grid > li:nth-child(2) .post-card { --d: 1; } .blog-grid > li:nth-child(3) .post-card { --d: 2; }
+.post-card { position: relative; display: flex; flex-direction: column; gap: 1rem; }
+.post-img { margin: 0; border-radius: .75rem; aspect-ratio: 3 / 2; }
+.post-img a, .post-img img { display: block; width: 100%; height: 100% !important; }
+.post-img img { object-fit: cover; }
+.post-body { display: flex; flex-direction: column; gap: .5rem; }
+.post-meta { display: flex; align-items: center; gap: .75rem; font-size: .75rem; line-height: 1rem; }
+.post-cat { position: relative; z-index: 1; }
+.post-time { display: inline-flex; align-items: center; gap: .25rem; color: var(--ink-2); }
+.post-time .wp-block-post-time-to-read::after { content: " مطالعه"; }
+.post-card-title { font-size: 1.5rem; line-height: 1.375; margin: 0; transition: color .15s cubic-bezier(.4, 0, .2, 1); }
+.post-card:hover .post-card-title { color: var(--wine-ink); }
+.post-card-title a::after { content: ""; position: absolute; inset: 0; }

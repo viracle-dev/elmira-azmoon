@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "elmira/box",
+	"title": "جعبه / لینک‌جعبه",
+	"category": "elmira",
+	"icon": "screenoptions",
+	"description": "ظرف چندمنظوره: هر بلاکی داخلش می‌رود. اگر لینک داشته باشد کل جعبه قابل کلیک می‌شود (مثل کارت‌ها و ردیف‌ها).",
+	"textdomain": "elmira",
+	"attributes": {
+		"tagName": { "type": "string", "default": "div", "enum": [ "div", "span", "article", "figure", "figcaption", "nav", "section", "aside", "blockquote", "p" ] },
+		"url": { "type": "string", "default": "" },
+		"booking": { "type": "boolean", "default": false },
+		"newTab": { "type": "boolean", "default": false },
+		"label": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"className": false,
+		"customClassName": true,
+		"anchor": true,
+		"html": false,
+		"color": { "background": true, "text": true, "gradients": true },
+		"spacing": { "padding": true, "margin": true }
+	},
+	"editorScript": "elmira-blocks-editor",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "elmira/button",
+	"title": "دکمهٔ آیکونی",
+	"category": "elmira",
+	"icon": "marker",
+	"description": "دکمهٔ گرد آیکونی: لینک، کنترل اسلایدر، تغییر تم روشن/تیره یا سبد خرید با شمارنده.",
+	"textdomain": "elmira",
+	"attributes": {
+		"kind": { "type": "string", "default": "link", "enum": [ "link", "button", "theme", "cart", "heart" ] },
+		"icon": { "type": "string", "default": "arrow-left" },
+		"label": { "type": "string", "default": "" },
+		"url": { "type": "string", "default": "" },
+		"newTab": { "type": "boolean", "default": false }
+	},
+	"usesContext": [ "postId" ],
+	"supports": { "className": false, "customClassName": true, "html": false },
+	"editorScript": "elmira-blocks-editor",
+	"render": "file:./render.php"
+}

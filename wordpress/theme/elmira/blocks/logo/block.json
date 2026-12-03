@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "elmira/logo",
+	"title": "لوگوی المیرا آزمون",
+	"category": "elmira",
+	"icon": "heart",
+	"description": "لوگوی برند (مونوگرام یا کامل) که رنگش همان رنگ متن است.",
+	"textdomain": "elmira",
+	"attributes": {
+		"variant": { "type": "string", "default": "mark", "enum": [ "mark", "full" ] },
+		"text": { "type": "string", "default": "" },
+		"link": { "type": "boolean", "default": true },
+		"logoClass": { "type": "string", "default": "" }
+	},
+	"supports": { "className": false, "customClassName": true, "html": false },
+	"editorScript": "elmira-blocks-editor",
+	"render": "file:./render.php"
+}

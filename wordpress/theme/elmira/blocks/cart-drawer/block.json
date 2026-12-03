@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "elmira/cart-drawer",
+	"title": "کشوی سبد خرید",
+	"category": "elmira",
+	"icon": "cart",
+	"description": "سبد خرید کوچک کناری با محصولات واقعی سبد ووکامرس. با دکمهٔ سبد در سربرگ باز می‌شود.",
+	"textdomain": "elmira",
+	"attributes": {
+		"title": { "type": "string", "default": "سبد خرید" },
+		"emptyText": { "type": "string", "default": "سبد خرید شما خالی است." }
+	},
+	"supports": { "className": false, "customClassName": true, "html": false, "multiple": false },
+	"editorScript": "elmira-blocks-editor",
+	"render": "file:./render.php"
+}

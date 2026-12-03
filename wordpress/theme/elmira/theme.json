@@ -1,0 +1,132 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": false,
+		"layout": {
+			"wideSize": "1240px"
+		},
+		"spacing": {
+			"blockGap": null,
+			"units": [ "px", "rem", "em", "%", "vw", "vh" ],
+			"spacingSizes": [
+				{ "slug": "xs", "name": "خیلی کم", "size": "0.5rem" },
+				{ "slug": "sm", "name": "کم", "size": "1rem" },
+				{ "slug": "md", "name": "متوسط", "size": "2rem" },
+				{ "slug": "lg", "name": "زیاد", "size": "3rem" },
+				{ "slug": "xl", "name": "خیلی زیاد", "size": "5rem" },
+				{ "slug": "2xl", "name": "بخش", "size": "6rem" }
+			],
+			"defaultSpacingSizes": false
+		},
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"defaultDuotone": false,
+			"custom": true,
+			"palette": [
+				{ "slug": "wine", "name": "زرشکی برند", "color": "var(--wine)" },
+				{ "slug": "wine-ink", "name": "زرشکی متن", "color": "var(--wine-ink)" },
+				{ "slug": "deep", "name": "زرشکی تیره", "color": "#3d1128" },
+				{ "slug": "blush", "name": "صورتی پودری", "color": "#d2a1a1" },
+				{ "slug": "blush-soft", "name": "صورتی روشن", "color": "#f0d6d6" },
+				{ "slug": "bg", "name": "زمینه", "color": "var(--bg)" },
+				{ "slug": "bg-2", "name": "زمینهٔ دوم", "color": "var(--bg-2)" },
+				{ "slug": "tint", "name": "زمینهٔ صورتی", "color": "var(--tint)" },
+				{ "slug": "card", "name": "کارت", "color": "var(--card)" },
+				{ "slug": "ink", "name": "متن", "color": "var(--ink)" },
+				{ "slug": "ink-2", "name": "متن فرعی", "color": "var(--ink-2)" },
+				{ "slug": "line", "name": "خط", "color": "var(--line)" },
+				{ "slug": "white", "name": "سفید", "color": "#ffffff" }
+			],
+			"gradients": [
+				{ "slug": "brand", "name": "گرادیان برند", "gradient": "linear-gradient(105deg, #2a0b1b 0%, #4a1530 34%, #7f264b 74%, #9c4366 100%)" }
+			]
+		},
+		"typography": {
+			"defaultFontSizes": false,
+			"customFontSize": true,
+			"fluid": false,
+			"fontFamilies": [
+				{
+					"slug": "vazirmatn",
+					"name": "وزیرمتن",
+					"fontFamily": "\"Vazirmatn\", system-ui, sans-serif",
+					"fontFace": [
+						{ "fontFamily": "Vazirmatn", "fontWeight": "100 900", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/vazirmatn-wght.woff2" ] }
+					]
+				},
+				{
+					"slug": "markazi",
+					"name": "مرکزی (تیتر)",
+					"fontFamily": "\"Markazi Text\", \"Vazirmatn\", serif",
+					"fontFace": [
+						{ "fontFamily": "Markazi Text", "fontWeight": "400 700", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/markazi-text-arabic-wght.woff2" ], "unicodeRange": "U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EEFF" },
+						{ "fontFamily": "Markazi Text", "fontWeight": "400 700", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/markazi-text-latin-wght.woff2" ], "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD" }
+					]
+				},
+				{
+					"slug": "bodoni",
+					"name": "بودونی (لاتین)",
+					"fontFamily": "\"Bodoni Moda\", serif",
+					"fontFace": [
+						{ "fontFamily": "Bodoni Moda", "fontWeight": "400 900", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/bodoni-moda-latin-opsz-normal.woff2" ] },
+						{ "fontFamily": "Bodoni Moda", "fontWeight": "400 900", "fontStyle": "italic", "fontDisplay": "swap", "src": [ "file:./assets/fonts/bodoni-moda-latin-opsz-italic.woff2" ] }
+					]
+				}
+			],
+			"fontSizes": [
+				{ "slug": "xs", "name": "خیلی ریز", "size": "0.75rem" },
+				{ "slug": "sm", "name": "ریز", "size": "0.875rem" },
+				{ "slug": "base", "name": "معمولی", "size": "1rem" },
+				{ "slug": "lg", "name": "کمی بزرگ", "size": "1.125rem" },
+				{ "slug": "xl", "name": "بزرگ", "size": "1.25rem" },
+				{ "slug": "2xl", "name": "۲ برابر", "size": "1.5rem" },
+				{ "slug": "3xl", "name": "۳ برابر", "size": "1.875rem" },
+				{ "slug": "4xl", "name": "۴ برابر", "size": "2.25rem" },
+				{ "slug": "5xl", "name": "۵ برابر", "size": "3rem" },
+				{ "slug": "6xl", "name": "۶ برابر", "size": "3.75rem" }
+			]
+		},
+		"blocks": {
+			"core/button": {
+				"border": { "radius": false }
+			}
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var(--bg)",
+			"text": "var(--ink)"
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--vazirmatn)"
+		},
+		"spacing": {
+			"padding": { "top": "0", "right": "0", "bottom": "0", "left": "0" }
+		},
+		"elements": {
+			"link": {
+				"color": { "text": "inherit" },
+				"typography": { "textDecoration": "none" },
+				":hover": { "typography": { "textDecoration": "none" } }
+			},
+			"button": {
+				"color": { "background": "transparent", "text": "inherit" },
+				"border": { "radius": "8px", "width": "0" },
+				"spacing": { "padding": { "top": "0", "right": "0", "bottom": "0", "left": "0" } },
+				"typography": { "fontSize": "inherit", "lineHeight": "inherit", "fontFamily": "inherit" }
+			},
+			"heading": {
+				"typography": { "fontWeight": "inherit", "lineHeight": "inherit" }
+			}
+		}
+	},
+	"templateParts": [
+		{ "name": "header", "title": "سربرگ", "area": "header" },
+		{ "name": "footer", "title": "پانویس", "area": "footer" },
+		{ "name": "overlays", "title": "منوی موبایل، سبد کوچک و نوار رزرو", "area": "uncategorized" }
+	],
+	"customTemplates": []
+}
